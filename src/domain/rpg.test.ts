@@ -144,7 +144,7 @@ describe("migration", () => {
 });
 
 describe("cookie jar", () => {
-  it("holds only what you wrote yourself, no achievements", () => {
+  it("holds only wins you added yourself, nothing automatic", () => {
     const d = withLogs([
       log({ kind: "spanish", date: "2026-11-02", better: "Ordered food without English" }),
       log({ kind: "video", date: "2026-11-03", better: "Shorter intro" }),
@@ -152,11 +152,7 @@ describe("cookie jar", () => {
     ]);
     d.wins = [{ date: "2026-10-01", text: "Got the scholarship" }];
     const jar = cookieJar(d, "2026-11-04");
-    expect(jar.map((c) => c.text)).toEqual([
-      "Ordered food without English",
-      "Shorter intro",
-      "Got the scholarship",
-    ]);
+    expect(jar.map((c) => c.text)).toEqual(["Got the scholarship"]);
   });
 });
 

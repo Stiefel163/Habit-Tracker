@@ -551,12 +551,9 @@ export interface Cookie {
   text: string;
 }
 
-/** Only things you wrote yourself: your wins, and what got better on Spanish days and videos. No automatic entries. */
+/** The cookie jar holds only wins you add yourself. Nothing lands in it automatically. */
 export function cookieJar(data: AppData, _today: DayKey): Cookie[] {
-  const logs = validLogs(data.logs);
   const out: Cookie[] = [];
-  for (const x of journey(logs, "spanish")) if (x.log.better) out.push({ key: `s-${x.log.id}`, date: x.log.date, tag: `🇪🇸 Spanish Day ${x.n}`, text: x.log.better });
-  for (const x of journey(logs, "video")) if (x.log.better) out.push({ key: `v-${x.log.id}`, date: x.log.date, tag: `🎬 Video #${x.n}`, text: x.log.better });
   data.wins.forEach((w, i) => out.push({ key: `w-${i}`, date: w.date, tag: "🍪 Your win", text: w.text }));
   return out;
 }
